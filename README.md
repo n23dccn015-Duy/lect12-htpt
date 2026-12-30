@@ -10,26 +10,7 @@ Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố 
 
 Tạo một server quản lý VFS và metadata cùng ba tiến trình client qua TCP. Tra cứu FileHandle, thực hiện cache Close-to-Open và kiểm tra mtime khi TTL hết hạn. Chia tệp thành chunk, lưu hai bản sao trên các DataNode, mô phỏng lỗi một nút và phục hồi đủ bản sao. Ghi lại các RPC.
 
-[Mã nguồn](Lab12/code/) · [Nhật ký chạy](Lab12/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.docx) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.docx)
-
-<details>
-<summary>Đề bài gốc và tiêu chí chấm · Nhóm 1, dòng 10 trong bảng giao bài</summary>
-
-**Distributed File System (NFS/HDFS) Simulator**<br>
-Python, Java, or Go (Sockets)
-
-Socket-based VFS/Metadata Server and 3 Clients implementing NFS file handles, Close-to-Open TTL, and HDFS 2x chunks.
-
-Server & client source code, RPC interaction console trace, design report.
-
-- NFS File Handle & RPC VFS Lookup Implementation (30%): Opaque file handle generation and VFS path lookup table.
-- Close-to-Open Caching & TTL Attribute Validation (30%): Client caching with mtime TTL expiration and cache invalidation.
-- HDFS Chunk Slicing & Replication Recovery (25%): 2x chunk replication across simulated DataNodes and failure recovery.
-- Code Quality, Documentation & Design Report (15%): Clean socket architecture, trace logs, and concise report.
-
-</details>
-
-Nội dung thực hành theo tài liệu Lecture 12, trang 44–45 của tệp PDF.
+[Mã nguồn](Lab12/code/) · [Nhật ký chạy](Lab12/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.pdf) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.pdf)
 
 ## Cài đặt và chạy
 

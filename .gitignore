@@ -4,3 +4,4 @@ __pycache__/
 node_modules/
 ~$*.docx
 /Lab12/data_nodes/
+/*.docx

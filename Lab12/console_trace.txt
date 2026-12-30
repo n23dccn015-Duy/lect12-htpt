@@ -1,0 +1,63 @@
+[SYSTEM] Thư mục chunk: data_nodes/run_j2688h1x
+[SERVER] TCP 127.0.0.1:50938
+
+=== NFS: FileHandle, RPC và Close-to-Open ===
+[SERVER] RPC LOOKUP
+[CLIENT_1] LOOKUP /docs/file.txt -> FileHandle 0x36395098
+[SERVER] RPC OPEN
+[CLIENT_1] OPEN -> mtime=1798627430279723200; cache đã nhận dữ liệu
+[CLIENT_1] READ -> cache đang còn TTL
+[CLIENT_1] Nội dung: Noi dung ban dau cua tep.
+[SERVER] RPC LOOKUP
+[SERVER] RPC OPEN
+[CLIENT_2] OPEN -> mtime=1798627430279723200; cache đã nhận dữ liệu
+[CLIENT_2] WRITE -> sửa nội dung ở cache cục bộ
+[SERVER] RPC WRITE
+[SERVER] WRITE 0x36395098 mtime=1798627430479767300
+[CLIENT_2] CLOSE -> đẩy thay đổi lên server (mtime=1798627430479767300)
+[CLIENT_1] READ -> cache đang còn TTL
+[CLIENT_1] Nội dung: Noi dung ban dau cua tep.
+[SERVER] RPC GETATTR
+[CLIENT_1] READ -> TTL hết hạn; mtime thay đổi; làm mới cache
+[SERVER] RPC READ
+[CLIENT_1] Nội dung: Noi dung moi do CLIENT_2 cap nhat.
+[SERVER] RPC LOOKUP
+[CLIENT_3] LOOKUP /docs/file.txt -> FileHandle 0x36395098
+[SERVER] RPC OPEN
+[CLIENT_3] OPEN -> mtime=1798627430479767300; cache đã nhận dữ liệu
+[CLIENT_3] READ -> cache đang còn TTL
+[CLIENT_3] Nội dung: Noi dung moi do CLIENT_2 cap nhat.
+
+=== HDFS: Chia chunk, 2x và phục hồi DataNode ===
+[SERVER] RPC HDFS_PUT
+[HDFS_MASTER] Chunk 104: DataNode_1, DataNode_2 (2x)
+[HDFS_MASTER] Chunk 105: DataNode_2, DataNode_3 (2x)
+[HDFS_MASTER] Chunk 106: DataNode_3, DataNode_1 (2x)
+[HDFS_MASTER] Chunk 107: DataNode_1, DataNode_2 (2x)
+[HDFS_MASTER] Chunk 108: DataNode_2, DataNode_3 (2x)
+[CLIENT_3] HDFS_PUT -> 5 chunks, 2 bản sao/chunk
+[SERVER] RPC HDFS_STATUS
+[CLIENT_3] HDFS demo.txt:
+[CLIENT_3]   Chunk 104 -> DataNode_1, DataNode_2
+[CLIENT_3]   Chunk 105 -> DataNode_2, DataNode_3
+[CLIENT_3]   Chunk 106 -> DataNode_3, DataNode_1
+[CLIENT_3]   Chunk 107 -> DataNode_1, DataNode_2
+[CLIENT_3]   Chunk 108 -> DataNode_2, DataNode_3
+[SERVER] RPC HDFS_FAIL_NODE
+[HDFS_MASTER] DataNode_2 failed!
+[HDFS_MASTER] Re-replicating Chunk 104 to DataNode_3 (2x restored).
+[HDFS_MASTER] Re-replicating Chunk 105 to DataNode_1 (2x restored).
+[HDFS_MASTER] Re-replicating Chunk 107 to DataNode_3 (2x restored).
+[HDFS_MASTER] Re-replicating Chunk 108 to DataNode_1 (2x restored).
+[CLIENT_2] FAIL DataNode_2 -> khôi phục 4 chunks
+[SERVER] RPC HDFS_STATUS
+[CLIENT_3] HDFS demo.txt:
+[CLIENT_3]   Chunk 104 -> DataNode_1, DataNode_3
+[CLIENT_3]   Chunk 105 -> DataNode_3, DataNode_1
+[CLIENT_3]   Chunk 106 -> DataNode_3, DataNode_1
+[CLIENT_3]   Chunk 107 -> DataNode_1, DataNode_3
+[CLIENT_3]   Chunk 108 -> DataNode_3, DataNode_1
+[SERVER] RPC HDFS_GET
+[CLIENT_3] HDFS_GET -> Du lieu HDFS: 1234567890-1234567890-1234567890-1234567890-1234567890-1234567890-1234567890-1234567890-1234567890-1234567890-1234567890-1234567890-
+
+=== HOÀN THÀNH: NFS và HDFS hoạt động theo kịch bản lab ===

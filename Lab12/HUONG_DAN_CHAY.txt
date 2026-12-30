@@ -1,0 +1,20 @@
+LAB 12 - DISTRIBUTED FILE SYSTEM (NFS/HDFS) SIMULATOR
+
+Yeu cau: Windows, Python 3.9 tro len. Khong can thu vien ngoai.
+
+Cach chay:
+1.  Mo thu muc Lab12, nhap dup run.bat.
+2. Quan sat cac buoc: NFS LOOKUP/OPEN/READ/WRITE/CLOSE, kiem tra mtime TTL,
+   chia HDFS chunk, 2 ban sao, dung DataNode_2 va phuc hoi tai DataNode khac.
+
+Cau truc:
+code/main.py    Khoi tao server va 3 tien trinh client; dieu phoi demo
+code/server.py  Server TCP, VFS, FileHandle, HDFS Master/DataNode mo phong
+code/client.py  Client TCP, cache NFS va cac thao tac HDFS
+code/rpc.py     Thong diep JSON qua TCP Socket
+run.bat         Chay chuong trinh tren Windows
+
+Moi lan chay luu chunk HDFS trong data_nodes/run_.../DataNode_1, DataNode_2
+va DataNode_3. Ten thu muc cua lan chay hien tai duoc in o dau chuong trinh.
+Gia tri chunk_size=32 byte va TTL=0.60s duoc chon de minh hoa nhanh.
+Day la mo phong cua mon hoc, khong phai trien khai NFS/HDFS that.
